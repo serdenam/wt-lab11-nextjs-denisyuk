@@ -1,3 +1,5 @@
+import pool from "@/lib/db";
+
 type Book = {
   Id: number;
   Title: string;
@@ -5,10 +7,10 @@ type Book = {
 };
 
 async function getBooks(): Promise<Book[]> {
-  const response = await fetch("http://localhost:3000/api/books", {
-    cache: "no-store",
-  });
-  return response.json();
+  const result = await pool.query(
+    `SELECT "Id", "Title", "Author" FROM "Books" ORDER BY "Id"`
+  );
+  return result.rows;
 }
 
 export default async function Books() {
@@ -26,7 +28,6 @@ export default async function Books() {
             key={book.Id} 
             className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
           >
-            {/* Заглушка вместо картинки */}
             <div className="h-48 bg-gradient-to-r from-blue-100 to-purple-100 flex items-center justify-center">
               <span className="text-6xl">📖</span>
             </div>
