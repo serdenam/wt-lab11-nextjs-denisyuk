@@ -1,5 +1,8 @@
+import Link from "next/link";
 import pool from "@/lib/db";
+
 export const instant = false;
+
 type Book = {
   Id: number;
   Title: string;
@@ -44,9 +47,14 @@ export default async function Books() {
                 
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-gray-500">ID: {book.Id}</span>
-                  <button className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                  
+                  {/* Ссылка на страницу книги */}
+                  <Link 
+                    href={`/books/${book.Id}`}
+                    className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors"
+                  >
                     Подробнее
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
