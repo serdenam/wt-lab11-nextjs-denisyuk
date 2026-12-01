@@ -1,5 +1,5 @@
 import pool from "@/lib/db";
-
+export const instant = false;
 type Book = {
   Id: number;
   Title: string;
